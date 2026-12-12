@@ -13,9 +13,28 @@ export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6
 /** 曜日ごとに出せるごみの種類 ID の一覧 */
 export type WeeklySchedule = Record<Weekday, string[]>
 
+/** ごみの溜まり具合（3段階） */
+export type FillLevel = 'empty' | 'half' | 'full'
+
+/** ごみの種類 ID ごとの溜まり具合 */
+export type GarbageStatus = Record<string, FillLevel>
+
+/**
+ * 通知のパターン
+ * - daily: 収集日には毎回通知する
+ * - whenFull: その日に出せるごみが溜まっているときだけ通知する
+ */
+export type ReminderMode = 'daily' | 'whenFull'
+
 /** リマインド通知の設定 */
 export interface ReminderSettings {
   enabled: boolean
   /** "HH:mm" 形式（例: "07:00"） */
   time: string
+  mode: ReminderMode
+  /** whenFull のとき、どの段階から通知するか（full: 満杯のときだけ / half: 半分くらい以上） */
+  threshold: Exclude<FillLevel, 'empty'>
 }
+
+/** 画面のテーマ */
+export type Theme = 'light' | 'dark'
