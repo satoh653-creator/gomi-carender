@@ -7,6 +7,7 @@ import {
   defaultTheme,
   defaultEvents,
   defaultHeaderColor,
+  defaultHeaderTextColor,
 } from '../data/defaultData'
 import { loadAppData, saveSetting, type AppData } from './db'
 
@@ -18,6 +19,7 @@ const fallback: AppData = {
   theme: defaultTheme,
   events: defaultEvents,
   headerColor: defaultHeaderColor,
+  headerTextColor: defaultHeaderTextColor,
 }
 
 /**

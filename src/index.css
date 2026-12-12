@@ -13,7 +13,7 @@
   --primary: #2e7d32;
   /* --header-bg / --header-text は設定画面で選んだ色を App.tsx から設定します */
   --header-bg: #a0deac;
-  --header-text: #1a1a1a;
+  --header-text: #fff;
   --sunday: #d32f2f;
   --saturday: #1976d2;
   --danger: #d32f2f;
@@ -760,4 +760,13 @@ h3 {
   border: 1px solid var(--input-border);
   border-radius: 6px;
   background: none;
+}
+
+.header-preview {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+  border: 1px solid var(--border-light);
 }

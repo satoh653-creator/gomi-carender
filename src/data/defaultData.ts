@@ -45,6 +45,19 @@ export const defaultTheme: Theme = 'light'
 /** タイトル部分（ヘッダー）の背景色の初期値：ミントグリーン */
 export const defaultHeaderColor = '#a0deac'
 
+/** タイトルの文字色の初期値：白 */
+export const defaultHeaderTextColor = '#ffffff'
+
+/** 設定画面で選べるタイトル文字色の候補 */
+export const HEADER_TEXT_COLOR_PRESETS: { color: string; label: string }[] = [
+  { color: '#ffffff', label: '白' },
+  { color: '#1a1a1a', label: '黒' },
+  { color: '#1b5e20', label: '深緑' },
+  { color: '#1a237e', label: '紺' },
+  { color: '#5d4037', label: '茶' },
+  { color: '#c2185b', label: '濃いピンク' },
+]
+
 /** 設定画面で選べるヘッダー色の候補 */
 export const HEADER_COLOR_PRESETS: { color: string; label: string }[] = [
   { color: '#a0deac', label: 'ミント' },
