@@ -1,15 +1,18 @@
 import { useState } from 'react'
-import type { GarbageType, WeeklySchedule } from '../types/garbage'
-import { WEEKDAY_LABELS, getGarbageForDate, getMonthMatrix, isSameDay } from '../utils/date'
+import type { CalendarEvent, GarbageType, WeeklySchedule } from '../types/garbage'
+import { WEEKDAY_LABELS, getGarbageForDate, getMonthMatrix, isSameDay, toDateKey } from '../utils/date'
 
 interface Props {
   today: Date
   schedule: WeeklySchedule
   types: GarbageType[]
+  events: CalendarEvent[]
+  selected: Date
+  onSelect: (date: Date) => void
 }
 
-/** ホーム画面下部：月カレンダー（各日に出せるごみを表示） */
-export function MonthCalendar({ today, schedule, types }: Props) {
+/** 月カレンダー（各日に出せるごみと予定を表示。日付をタップで選択） */
+export function MonthCalendar({ today, schedule, types, events, selected, onSelect }: Props) {
   const [year, setYear] = useState(today.getFullYear())
   const [month, setMonth] = useState(today.getMonth())
 
@@ -45,20 +48,30 @@ export function MonthCalendar({ today, schedule, types }: Props) {
         <tbody>
           {weeks.map((week, i) => (
             <tr key={i}>
-              {week.map((date, j) => (
-                <td key={j} className={date && isSameDay(date, today) ? 'is-today' : undefined}>
-                  {date && (
-                    <>
-                      <div className="day-number">{date.getDate()}</div>
-                      {getGarbageForDate(date, schedule, types).map((g) => (
-                        <div key={g.id} className="day-garbage" style={{ backgroundColor: g.color }}>
-                          {g.name}
-                        </div>
-                      ))}
-                    </>
-                  )}
-                </td>
-              ))}
+              {week.map((date, j) => {
+                if (!date) return <td key={j} />
+                const classes = [
+                  isSameDay(date, today) ? 'is-today' : '',
+                  isSameDay(date, selected) ? 'is-selected' : '',
+                ].join(' ')
+                const dayEvents = events.filter((e) => e.date === toDateKey(date))
+                return (
+                  <td key={j} className={classes} onClick={() => onSelect(date)}>
+                    <div className="day-number">{date.getDate()}</div>
+                    {getGarbageForDate(date, schedule, types).map((g) => (
+                      <div key={g.id} className="day-garbage" style={{ backgroundColor: g.color }}>
+                        {g.icon}
+                        {g.name}
+                      </div>
+                    ))}
+                    {dayEvents.map((e) => (
+                      <div key={e.id} className="day-event">
+                        📌{e.title}
+                      </div>
+                    ))}
+                  </td>
+                )
+              })}
             </tr>
           ))}
         </tbody>

@@ -5,6 +5,8 @@ export interface GarbageType {
   name: string
   /** カレンダーなどで使う色 */
   color: string
+  /** アイコン（絵文字） */
+  icon: string
 }
 
 /** 曜日 (0 = 日曜 〜 6 = 土曜。JavaScript の Date#getDay() と同じ) */
@@ -34,6 +36,18 @@ export interface ReminderSettings {
   mode: ReminderMode
   /** whenFull のとき、どの段階から通知するか（full: いっぱいのときだけ / half: そこそこ以上） */
   threshold: Exclude<FillLevel, 'empty'>
+  /** ごみ出しの締め切り時刻 "HH:mm"（空文字なら未設定）。通知の文言に使う */
+  deadline: string
+}
+
+/** カレンダーに手動で追加する予定 */
+export interface CalendarEvent {
+  id: string
+  /** "YYYY-MM-DD" */
+  date: string
+  title: string
+  /** "HH:mm"（空文字なら終日） */
+  time: string
 }
 
 /** 画面のテーマ */

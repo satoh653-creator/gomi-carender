@@ -41,19 +41,22 @@
 
 ```
 src/
-├── App.tsx            画面全体（ホーム / 設定 の切り替え）
+├── App.tsx            画面全体（4つのタブの切り替え）
 ├── main.tsx           アプリの起動処理
 ├── index.css          見た目（スタイル）
 ├── pages/             画面単位のコンポーネント
-│   ├── HomePage.tsx       ホーム画面（今日のごみ + カレンダー）
+│   ├── HomePage.tsx       ホーム画面（今日のごみ + 今週のごみ）
+│   ├── CalendarPage.tsx   カレンダー画面（月カレンダー + 予定の追加）
 │   ├── StatusPage.tsx     ごみの状態画面（溜まり具合を3段階で入力）
-│   └── SettingsPage.tsx   設定画面（ごみの種類・曜日・通知・ブラックモード）
+│   └── SettingsPage.tsx   設定画面（ごみの種類・アイコン・曜日・ごみ出し時刻・通知・ブラックモード）
 ├── components/        画面の部品
 │   ├── TodayGarbage.tsx   今日出せるごみの表示
+│   ├── WeekCalendar.tsx   今週のごみ
 │   └── MonthCalendar.tsx  月カレンダー
-├── types/garbage.ts   データの型（ごみの種類・曜日スケジュール・通知設定）
+├── types/garbage.ts   データの型（ごみの種類・曜日スケジュール・通知設定・予定）
 ├── data/
 │   ├── defaultData.ts     初期データ（初回起動時のサンプル）
+│   ├── garbageIcons.ts    ごみのアイコン一覧
 │   └── fillLevels.ts      溜まり具合の表示名（「いっぱい」など。ここを直すと全画面に反映）
 ├── utils/
 │   ├── date.ts            日付まわりの計算

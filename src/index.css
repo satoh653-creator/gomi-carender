@@ -83,30 +83,9 @@ h2 {
   margin: 0 0 8px;
 }
 
-.today {
-  margin-bottom: 24px;
-}
 
-.today-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
 
-.badge {
-  padding: 8px 16px;
-  border-radius: 999px;
-  color: #fff;
-  font-weight: bold;
-  font-size: 1.1rem;
-}
 
-.today-none {
-  color: var(--text-sub);
-}
 
 .calendar-header {
   display: flex;
@@ -151,6 +130,15 @@ h2 {
   color: var(--saturday);
 }
 
+.calendar td {
+  cursor: pointer;
+}
+
+.calendar td.is-selected {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
 .calendar td.is-today {
   background: var(--today-bg);
 }
@@ -178,7 +166,11 @@ h2 {
 
 .app-nav button {
   flex: 1;
-  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 2px;
   border: none;
   color: var(--text);
   background: none;
@@ -208,11 +200,10 @@ h2 {
   margin: 0 0 8px;
 }
 
-.type-list li {
+.type-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
 }
 
 .type-list input[type='color'] {
@@ -329,14 +320,6 @@ select {
 }
 
 /* ---- 今日のごみの状態 ---- */
-.badge-status {
-  margin-left: 8px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.2);
-  font-size: 0.8rem;
-  font-weight: normal;
-}
 
 /* ---- ごみの状態画面 ---- */
 .status-list {
@@ -457,4 +440,294 @@ select {
   background: var(--bg-sub);
   border: 1px solid var(--border-light);
   font-size: 0.9rem;
+}
+
+button.primary {
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--bg);
+  font-weight: bold;
+}
+
+button.primary:disabled {
+  opacity: 0.5;
+}
+
+h3 {
+  font-size: 0.95rem;
+  margin: 16px 0 6px;
+}
+
+/* ---- ホーム：今日のごみ ---- */
+.today {
+  margin-bottom: 28px;
+}
+
+.today-date {
+  color: var(--text-sub);
+  font-size: 0.95rem;
+}
+
+.today-title {
+  font-size: 1.5rem;
+  margin: 2px 0 12px;
+}
+
+.today-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.today-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+
+.today-card-none {
+  background: var(--bg-sub);
+  color: var(--text-sub);
+  border: 1px solid var(--border-light);
+  box-shadow: none;
+}
+
+.today-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.today-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.today-card-none .today-name {
+  font-size: 1.1rem;
+  font-weight: normal;
+}
+
+.today-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.2);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.today-deadline {
+  margin: 12px 0 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* ---- ホーム：今週のごみ ---- */
+.week-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.week-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.week-row.is-today {
+  background: var(--today-bg);
+}
+
+.week-row.is-past {
+  opacity: 0.5;
+}
+
+.week-date {
+  width: 40px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-weight: bold;
+}
+
+.week-date.wd-0 {
+  color: var(--sunday);
+}
+
+.week-date.wd-6 {
+  color: var(--saturday);
+}
+
+.week-day {
+  font-size: 1.1rem;
+}
+
+.week-weekday {
+  font-size: 0.8rem;
+}
+
+.week-items {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.week-garbage {
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.week-empty {
+  color: var(--text-sub);
+}
+
+.event-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--input-border);
+  font-size: 0.85rem;
+}
+
+/* ---- カレンダー画面 ---- */
+.day-event {
+  margin-top: 2px;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  word-break: break-all;
+  color: var(--text);
+}
+
+.day-detail {
+  margin-top: 20px;
+}
+
+.day-detail-garbage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.event-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.event-time {
+  width: 48px;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+}
+
+.event-title {
+  flex: 1;
+}
+
+.event-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.event-form input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  font-size: 1rem;
+}
+
+.event-form input[type='time'] {
+  padding: 6px;
+}
+
+.event-form button,
+.event-list button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ---- 設定：アイコン ---- */
+.type-list li {
+  margin-bottom: 8px;
+}
+
+.settings .icon-button {
+  width: 40px;
+  height: 36px;
+  padding: 0 !important;
+  font-size: 1.4rem;
+  border: 1px solid var(--input-border);
+  background: var(--bg);
+}
+
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-sub);
+}
+
+.icon-picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text);
+}
+
+.icon-picker button.selected {
+  border-color: var(--primary);
+  background: var(--selected-bg);
+}
+
+.icon-picker-icon {
+  font-size: 1.5rem;
+}
+
+.icon-picker-label {
+  font-size: 0.65rem;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.nav-label {
+  font-size: 0.75rem;
+  white-space: nowrap;
 }

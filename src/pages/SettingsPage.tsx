@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { fillLabel } from '../data/fillLevels'
+import { DEFAULT_ICON, GARBAGE_ICONS } from '../data/garbageIcons'
 import type { AppData } from '../storage/db'
 import type { GarbageType, Weekday, WeeklySchedule } from '../types/garbage'
 import { WEEKDAY_LABELS } from '../utils/date'
-import { buildReminderText, getGarbageToNotify } from '../utils/reminder'
+import { buildReminderText, formatTime, getGarbageToNotify } from '../utils/reminder'
 
 interface Props {
   data: AppData
@@ -17,6 +18,8 @@ const NEW_TYPE_COLORS = ['#e57373', '#64b5f6', '#ffb74d', '#81c784', '#a1887f', 
 export function SettingsPage({ data, update }: Props) {
   const { garbageTypes, schedule, reminder } = data
   const [today] = useState(() => new Date())
+  /** アイコン選択を開いている種類の ID */
+  const [iconPickerFor, setIconPickerFor] = useState<string | null>(null)
 
   // --- ごみの種類 ---
   const updateType = (id: string, patch: Partial<GarbageType>) => {
@@ -28,7 +31,7 @@ export function SettingsPage({ data, update }: Props) {
 
   const addType = () => {
     const color = NEW_TYPE_COLORS[garbageTypes.length % NEW_TYPE_COLORS.length]
-    update('garbageTypes', [...garbageTypes, { id: `type-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name: '', color }])
+    update('garbageTypes', [...garbageTypes, { id: `type-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name: '', color, icon: DEFAULT_ICON }])
   }
 
   const removeType = (type: GarbageType) => {
@@ -61,22 +64,54 @@ export function SettingsPage({ data, update }: Props) {
         <ul className="type-list">
           {garbageTypes.map((t) => (
             <li key={t.id}>
-              <input
-                type="color"
-                value={t.color}
-                onChange={(e) => updateType(t.id, { color: e.target.value })}
-                aria-label="色"
-              />
-              <input
-                type="text"
-                value={t.name}
-                placeholder="例: 燃えるごみ"
-                onChange={(e) => updateType(t.id, { name: e.target.value })}
-                aria-label="名前"
-              />
-              <button type="button" className="danger" onClick={() => removeType(t)}>
-                削除
-              </button>
+              <div className="type-row">
+                <button
+                  type="button"
+                  className="icon-button"
+                  onClick={() => setIconPickerFor(iconPickerFor === t.id ? null : t.id)}
+                  aria-label="アイコンを選ぶ"
+                  aria-expanded={iconPickerFor === t.id}
+                >
+                  {t.icon}
+                </button>
+                <input
+                  type="color"
+                  value={t.color}
+                  onChange={(e) => updateType(t.id, { color: e.target.value })}
+                  aria-label="色"
+                />
+                <input
+                  type="text"
+                  value={t.name}
+                  placeholder="例: 燃えるごみ"
+                  onChange={(e) => updateType(t.id, { name: e.target.value })}
+                  aria-label="名前"
+                />
+                <button type="button" className="danger" onClick={() => removeType(t)}>
+                  削除
+                </button>
+              </div>
+              {iconPickerFor === t.id && (
+                <div className="icon-picker" role="listbox" aria-label="アイコン">
+                  {GARBAGE_ICONS.map((ic) => (
+                    <button
+                      key={ic.icon}
+                      type="button"
+                      role="option"
+                      aria-selected={t.icon === ic.icon}
+                      className={t.icon === ic.icon ? 'selected' : ''}
+                      title={ic.label}
+                      onClick={() => {
+                        updateType(t.id, { icon: ic.icon })
+                        setIconPickerFor(null)
+                      }}
+                    >
+                      <span className="icon-picker-icon">{ic.icon}</span>
+                      <span className="icon-picker-label">{ic.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -102,13 +137,40 @@ export function SettingsPage({ data, update }: Props) {
                     style={checked ? { backgroundColor: t.color, borderColor: t.color } : { borderColor: t.color }}
                   >
                     <input type="checkbox" checked={checked} onChange={() => toggleSchedule(day, t.id)} />
-                    {t.name || '名前なし'}
+                    {t.icon} {t.name || '名前なし'}
                   </label>
                 )
               })}
             </div>
           </div>
         ))}
+      </section>
+
+      <section>
+        <h2>ごみ出しの時刻</h2>
+        <label className="reminder-row">
+          <input
+            type="checkbox"
+            checked={reminder.deadline !== ''}
+            onChange={(e) => update('reminder', { ...reminder, deadline: e.target.checked ? '08:30' : '' })}
+          />
+          ごみ出しの締め切り時刻を設定する
+        </label>
+        {reminder.deadline !== '' && (
+          <label className="reminder-row">
+            <input
+              type="time"
+              value={reminder.deadline}
+              onChange={(e) => update('reminder', { ...reminder, deadline: e.target.value })}
+            />
+            までに出す
+          </label>
+        )}
+        <p className="hint">
+          {reminder.deadline
+            ? `通知は「${formatTime(reminder.deadline)}までに 燃えるごみ を捨てましょう」のような文言になります。`
+            : '設定すると、通知の文言が「○時までに～を捨てましょう」になります。'}
+        </p>
       </section>
 
       <section>
@@ -175,7 +237,7 @@ export function SettingsPage({ data, update }: Props) {
         </fieldset>
         {reminder.enabled && (
           <p className="reminder-preview">
-            今日の通知：{buildReminderText(getGarbageToNotify(today, data)) ?? '今日は通知しません'}
+            今日の通知：{buildReminderText(getGarbageToNotify(today, data), reminder.deadline) ?? '今日は通知しません'}
           </p>
         )}
         <p className="hint">※ 設定は保存されます。実際の通知は Android アプリ化のステップで動くようにします。</p>

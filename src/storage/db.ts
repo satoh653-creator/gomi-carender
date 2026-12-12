@@ -1,5 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import { guessIcon } from '../data/garbageIcons'
 import type {
+  CalendarEvent,
   GarbageStatus,
   GarbageType,
   ReminderSettings,
@@ -16,6 +18,8 @@ export interface AppData {
   status: GarbageStatus
   /** 画面のテーマ（ライト / ブラック） */
   theme: Theme
+  /** カレンダーに手動で追加した予定 */
+  events: CalendarEvent[]
 }
 
 type SettingKey = keyof AppData
@@ -45,20 +49,26 @@ function getDB() {
 /** 保存済みのデータを読み込む。まだ保存されていない項目は fallback の値を使う */
 export async function loadAppData(fallback: AppData): Promise<AppData> {
   const db = await getDB()
-  const [garbageTypes, schedule, reminder, status, theme] = await Promise.all([
+  const [garbageTypes, schedule, reminder, status, theme, events] = await Promise.all([
     db.get('settings', 'garbageTypes'),
     db.get('settings', 'schedule'),
     db.get('settings', 'reminder'),
     db.get('settings', 'status'),
     db.get('settings', 'theme'),
+    db.get('settings', 'events'),
   ])
+  // アイコンが無い古いデータは、名前からアイコンを推測して補う
+  const types = (garbageTypes as Partial<GarbageType>[] | undefined)?.map(
+    (t) => ({ ...t, icon: t.icon ?? guessIcon(t.name ?? '') }) as GarbageType,
+  )
   return {
-    garbageTypes: (garbageTypes as GarbageType[] | undefined) ?? fallback.garbageTypes,
+    garbageTypes: types ?? fallback.garbageTypes,
     schedule: (schedule as WeeklySchedule | undefined) ?? fallback.schedule,
     // 以前のバージョンで保存した設定には新しい項目 (mode など) が無いので、初期値で補う
     reminder: { ...fallback.reminder, ...(reminder as Partial<ReminderSettings> | undefined) },
     status: (status as GarbageStatus | undefined) ?? fallback.status,
     theme: (theme as Theme | undefined) ?? fallback.theme,
+    events: (events as CalendarEvent[] | undefined) ?? fallback.events,
   }
 }
 

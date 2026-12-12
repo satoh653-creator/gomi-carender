@@ -23,8 +23,19 @@ export function getGarbageToNotify(date: Date, data: AppData): GarbageType[] {
   return garbage.filter((g) => LEVEL_ORDER[getFillLevel(status, g.id)] >= min)
 }
 
-/** 通知の文面（例: 「今日は 燃えるごみ・プラスチック の日です」） */
-export function buildReminderText(garbage: GarbageType[]): string | null {
+/**
+ * 通知の文面
+ * - 締め切り時刻あり: 「9:00までに 燃えるごみ・プラスチック を捨てましょう」
+ * - 締め切り時刻なし: 「今日は 燃えるごみ・プラスチック の日です」
+ */
+export function buildReminderText(garbage: GarbageType[], deadline: string): string | null {
   if (garbage.length === 0) return null
-  return `今日は ${garbage.map((g) => g.name).join('・')} の日です`
+  const names = garbage.map((g) => g.name).join('・')
+  if (deadline) return `${formatTime(deadline)}までに ${names} を捨てましょう`
+  return `今日は ${names} の日です`
+}
+
+/** "09:00" → "9:00" */
+export function formatTime(time: string): string {
+  return time.replace(/^0(\d)/, '$1')
 }

@@ -27,6 +27,24 @@ export function getMonthMatrix(year: number, month: number): (Date | null)[][] {
   return weeks
 }
 
+/** Date → "YYYY-MM-DD"（端末の時刻で） */
+export function toDateKey(date: Date): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/** 指定した日を含む週（日曜〜土曜）の 7 日分を返す */
+export function getWeekDates(date: Date): Date[] {
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate() - date.getDay())
+  return Array.from({ length: 7 }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i))
+}
+
+export function formatDateLabel(date: Date): string {
+  return `${date.getMonth() + 1}月${date.getDate()}日（${WEEKDAY_LABELS[date.getDay()]}）`
+}
+
 export function isSameDay(a: Date, b: Date): boolean {
   return (
     a.getFullYear() === b.getFullYear() &&
