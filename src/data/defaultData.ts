@@ -29,7 +29,7 @@ export const defaultReminder: ReminderSettings = {
   threshold: 'full',
 }
 
-/** 溜まり具合の初期値（未入力の種類は「まだ大丈夫」として扱います） */
+/** 溜まり具合の初期値（未入力の種類は「余裕」として扱います） */
 export const defaultStatus: GarbageStatus = {}
 
 export const defaultTheme: Theme = 'light'

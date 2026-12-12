@@ -32,7 +32,7 @@ export interface ReminderSettings {
   /** "HH:mm" 形式（例: "07:00"） */
   time: string
   mode: ReminderMode
-  /** whenFull のとき、どの段階から通知するか（full: 満杯のときだけ / half: 半分くらい以上） */
+  /** whenFull のとき、どの段階から通知するか（full: いっぱいのときだけ / half: そこそこ以上） */
   threshold: Exclude<FillLevel, 'empty'>
 }
 

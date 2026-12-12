@@ -35,7 +35,7 @@ export function StatusPage({ data, update }: Props) {
                     className={`level-${f.level} ${current === f.level ? 'selected' : ''}`}
                     onClick={() => update('status', { ...status, [t.id]: f.level })}
                   >
-                    {f.label}
+                    {f.icon} {f.label}
                   </button>
                 ))}
               </div>
@@ -43,7 +43,7 @@ export function StatusPage({ data, update }: Props) {
           )
         })}
       </ul>
-      <p className="hint">ごみを出したら「まだ大丈夫」に戻しておきましょう。</p>
+      <p className="hint">ごみを出したら「🟢 余裕」に戻しておきましょう。</p>
     </div>
   )
 }
