@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { fillLabel } from '../data/fillLevels'
+import { HEADER_COLOR_PRESETS, defaultHeaderColor } from '../data/defaultData'
 import { DEFAULT_ICON, GARBAGE_ICONS } from '../data/garbageIcons'
 import type { AppData } from '../storage/db'
 import type { GarbageType, Weekday, WeeklySchedule } from '../types/garbage'
@@ -253,6 +254,39 @@ export function SettingsPage({ data, update }: Props) {
           />
           ブラックモード（背景を黒にする）
         </label>
+
+        <h3>タイトルの背景色</h3>
+        <div className="color-presets" role="radiogroup" aria-label="タイトルの背景色">
+          {HEADER_COLOR_PRESETS.map((p) => (
+            <button
+              key={p.color}
+              type="button"
+              role="radio"
+              aria-checked={data.headerColor === p.color}
+              aria-label={p.label}
+              title={p.label}
+              className={`color-swatch ${data.headerColor === p.color ? 'selected' : ''}`}
+              style={{ backgroundColor: p.color }}
+              onClick={() => update('headerColor', p.color)}
+            />
+          ))}
+        </div>
+        <div className="reminder-row">
+          <label className="reminder-row">
+            好きな色を選ぶ
+            <input
+              type="color"
+              className="color-input"
+              value={data.headerColor}
+              onChange={(e) => update('headerColor', e.target.value)}
+            />
+          </label>
+          {data.headerColor !== defaultHeaderColor && (
+            <button type="button" className="secondary" onClick={() => update('headerColor', defaultHeaderColor)}>
+              元に戻す
+            </button>
+          )}
+        </div>
       </section>
 
       <p className="hint">変更は自動でこの端末に保存されます。</p>
