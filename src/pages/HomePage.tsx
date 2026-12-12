@@ -1,23 +1,27 @@
 import { useState } from 'react'
-import { MonthCalendar } from '../components/MonthCalendar'
 import { TodayGarbage } from '../components/TodayGarbage'
-import type { GarbageStatus, GarbageType, WeeklySchedule } from '../types/garbage'
+import { WeekCalendar } from '../components/WeekCalendar'
+import type { AppData } from '../storage/db'
 import { getGarbageForDate } from '../utils/date'
 
 interface Props {
-  types: GarbageType[]
-  schedule: WeeklySchedule
-  status: GarbageStatus
+  data: AppData
 }
 
-/** ホーム画面 */
-export function HomePage({ types, schedule, status }: Props) {
+/** ホーム画面：今日のごみ（大きく）＋今週のごみカレンダー */
+export function HomePage({ data }: Props) {
   const [today] = useState(() => new Date())
+  const { garbageTypes, schedule, status, events, reminder } = data
 
   return (
     <>
-      <TodayGarbage today={today} garbage={getGarbageForDate(today, schedule, types)} status={status} />
-      <MonthCalendar today={today} schedule={schedule} types={types} />
+      <TodayGarbage
+        today={today}
+        garbage={getGarbageForDate(today, schedule, garbageTypes)}
+        status={status}
+        deadline={reminder.deadline}
+      />
+      <WeekCalendar today={today} schedule={schedule} types={garbageTypes} events={events} />
     </>
   )
 }

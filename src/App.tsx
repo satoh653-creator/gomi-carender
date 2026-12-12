@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
+import { CalendarPage } from './pages/CalendarPage'
 import { HomePage } from './pages/HomePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StatusPage } from './pages/StatusPage'
 import { useAppData } from './storage/useAppData'
 
-type Page = 'home' | 'status' | 'settings'
+type Page = 'home' | 'calendar' | 'status' | 'settings'
 
-const TABS: { page: Page; label: string }[] = [
-  { page: 'home', label: 'ホーム' },
-  { page: 'status', label: 'ごみの状態' },
-  { page: 'settings', label: '設定' },
+const TABS: { page: Page; label: string; icon: string }[] = [
+  { page: 'home', label: 'ホーム', icon: '🏠' },
+  { page: 'calendar', label: 'カレンダー', icon: '📅' },
+  { page: 'status', label: 'ごみの状態', icon: '🗑️' },
+  { page: 'settings', label: '設定', icon: '⚙️' },
 ]
 
 function App() {
@@ -27,7 +29,9 @@ function App() {
   if (!data) {
     content = <p className="hint">読み込み中…</p>
   } else if (page === 'home') {
-    content = <HomePage types={data.garbageTypes} schedule={data.schedule} status={data.status} />
+    content = <HomePage data={data} />
+  } else if (page === 'calendar') {
+    content = <CalendarPage data={data} update={update} />
   } else if (page === 'status') {
     content = <StatusPage data={data} update={update} />
   } else {
@@ -48,7 +52,8 @@ function App() {
             className={page === t.page ? 'active' : ''}
             onClick={() => setPage(t.page)}
           >
-            {t.label}
+            <span className="nav-icon">{t.icon}</span>
+            <span className="nav-label">{t.label}</span>
           </button>
         ))}
       </nav>

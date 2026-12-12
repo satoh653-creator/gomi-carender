@@ -5,6 +5,7 @@ import {
   defaultSchedule,
   defaultStatus,
   defaultTheme,
+  defaultEvents,
 } from '../data/defaultData'
 import { loadAppData, saveSetting, type AppData } from './db'
 
@@ -14,6 +15,7 @@ const fallback: AppData = {
   reminder: defaultReminder,
   status: defaultStatus,
   theme: defaultTheme,
+  events: defaultEvents,
 }
 
 /**
