@@ -20,6 +20,8 @@ export interface AppData {
   theme: Theme
   /** カレンダーに手動で追加した予定 */
   events: CalendarEvent[]
+  /** タイトル部分（ヘッダー）の背景色 */
+  headerColor: string
 }
 
 type SettingKey = keyof AppData
@@ -49,13 +51,14 @@ function getDB() {
 /** 保存済みのデータを読み込む。まだ保存されていない項目は fallback の値を使う */
 export async function loadAppData(fallback: AppData): Promise<AppData> {
   const db = await getDB()
-  const [garbageTypes, schedule, reminder, status, theme, events] = await Promise.all([
+  const [garbageTypes, schedule, reminder, status, theme, events, headerColor] = await Promise.all([
     db.get('settings', 'garbageTypes'),
     db.get('settings', 'schedule'),
     db.get('settings', 'reminder'),
     db.get('settings', 'status'),
     db.get('settings', 'theme'),
     db.get('settings', 'events'),
+    db.get('settings', 'headerColor'),
   ])
   // アイコンが無い古いデータは、名前からアイコンを推測して補う
   const types = (garbageTypes as Partial<GarbageType>[] | undefined)?.map(
@@ -69,6 +72,7 @@ export async function loadAppData(fallback: AppData): Promise<AppData> {
     status: (status as GarbageStatus | undefined) ?? fallback.status,
     theme: (theme as Theme | undefined) ?? fallback.theme,
     events: (events as CalendarEvent[] | undefined) ?? fallback.events,
+    headerColor: (headerColor as string | undefined) ?? fallback.headerColor,
   }
 }
 

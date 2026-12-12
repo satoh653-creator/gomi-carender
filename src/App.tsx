@@ -3,7 +3,9 @@ import { CalendarPage } from './pages/CalendarPage'
 import { HomePage } from './pages/HomePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StatusPage } from './pages/StatusPage'
+import { defaultHeaderColor } from './data/defaultData'
 import { useAppData } from './storage/useAppData'
+import { readableTextColor } from './utils/color'
 
 type Page = 'home' | 'calendar' | 'status' | 'settings'
 
@@ -18,12 +20,17 @@ function App() {
   const [page, setPage] = useState<Page>('home')
   const { data, update } = useAppData()
   const theme = data?.theme ?? 'light'
+  const headerColor = data?.headerColor ?? defaultHeaderColor
 
-  // テーマを <html data-theme="dark"> に反映して、CSS で色を切り替える
+  // テーマを <html data-theme="dark"> に、ヘッダー色を CSS 変数に反映する
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121212' : '#2e7d32')
-  }, [theme])
+    const root = document.documentElement
+    root.dataset.theme = theme
+    root.style.setProperty('--header-bg', headerColor)
+    root.style.setProperty('--header-text', readableTextColor(headerColor))
+    // スマホのステータスバーの色もヘッダーに合わせる
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', headerColor)
+  }, [theme, headerColor])
 
   let content
   if (!data) {

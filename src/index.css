@@ -11,8 +11,9 @@
   --border-light: #eee;
   --input-border: #ccc;
   --primary: #2e7d32;
-  --header-bg: #2e7d32;
-  --header-text: #fff;
+  /* --header-bg / --header-text は設定画面で選んだ色を App.tsx から設定します */
+  --header-bg: #3eb489;
+  --header-text: #1a1a1a;
   --sunday: #d32f2f;
   --saturday: #1976d2;
   --danger: #d32f2f;
@@ -34,8 +35,6 @@
   --border-light: #2a2a2a;
   --input-border: #555;
   --primary: #81c784;
-  --header-bg: #1b1b1b;
-  --header-text: #e6e6e6;
   --sunday: #ef9a9a;
   --saturday: #90caf9;
   --danger: #ef9a9a;
@@ -464,8 +463,9 @@ h3 {
 }
 
 .today-date {
-  color: var(--text-sub);
-  font-size: 0.95rem;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: bold;
 }
 
 .today-title {
@@ -730,4 +730,34 @@ h3 {
 .nav-label {
   font-size: 0.75rem;
   white-space: nowrap;
+}
+
+/* ---- 設定：タイトルの背景色 ---- */
+.color-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.settings .color-swatch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+.settings .color-swatch.selected {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.color-input {
+  width: 48px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: none;
 }

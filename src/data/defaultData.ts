@@ -42,4 +42,21 @@ export const defaultStatus: GarbageStatus = {}
 
 export const defaultTheme: Theme = 'light'
 
+/** タイトル部分（ヘッダー）の背景色の初期値：ミントグリーン */
+export const defaultHeaderColor = '#3eb489'
+
+/** 設定画面で選べるヘッダー色の候補 */
+export const HEADER_COLOR_PRESETS: { color: string; label: string }[] = [
+  { color: '#3eb489', label: 'ミント' },
+  { color: '#98e2c6', label: '淡いミント' },
+  { color: '#2e7d32', label: '深緑' },
+  { color: '#42a5f5', label: '空色' },
+  { color: '#1a237e', label: '紺' },
+  { color: '#f48fb1', label: 'ピンク' },
+  { color: '#ffb74d', label: 'オレンジ' },
+  { color: '#9575cd', label: 'ラベンダー' },
+  { color: '#757575', label: 'グレー' },
+  { color: '#212121', label: '黒' },
+]
+
 export const defaultEvents: CalendarEvent[] = []

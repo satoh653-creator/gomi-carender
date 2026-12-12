@@ -6,6 +6,7 @@ import {
   defaultStatus,
   defaultTheme,
   defaultEvents,
+  defaultHeaderColor,
 } from '../data/defaultData'
 import { loadAppData, saveSetting, type AppData } from './db'
 
@@ -16,6 +17,7 @@ const fallback: AppData = {
   status: defaultStatus,
   theme: defaultTheme,
   events: defaultEvents,
+  headerColor: defaultHeaderColor,
 }
 
 /**
