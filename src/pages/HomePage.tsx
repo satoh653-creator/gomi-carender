@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { MonthCalendar } from '../components/MonthCalendar'
 import { TodayGarbage } from '../components/TodayGarbage'
-import { defaultGarbageTypes, defaultSchedule } from '../data/defaultData'
+import type { GarbageType, WeeklySchedule } from '../types/garbage'
 import { getGarbageForDate } from '../utils/date'
 
+interface Props {
+  types: GarbageType[]
+  schedule: WeeklySchedule
+}
+
 /** ホーム画面 */
-export function HomePage() {
+export function HomePage({ types, schedule }: Props) {
   const [today] = useState(() => new Date())
-  // TODO: 次のステップで IndexedDB に保存した設定を読み込むように変更する
-  const types = defaultGarbageTypes
-  const schedule = defaultSchedule
 
   return (
     <>
