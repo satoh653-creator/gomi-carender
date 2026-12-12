@@ -7,7 +7,8 @@
 - [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) … 画面を作るためのライブラリと言語
 - [Vite](https://vite.dev/) … 開発用サーバーとビルドツール
 - [idb](https://github.com/jakearchibald/idb) … IndexedDB（ブラウザ内のデータベース）を使いやすくするライブラリ
-- 今後追加予定: Capacitor（Android アプリ化・通知）、GitHub Pages（Web 公開）
+- [GitHub Pages](https://docs.github.com/ja/pages) … Web 公開（GitHub Actions で自動公開）
+- 今後追加予定: Capacitor（Android アプリ化・通知）
 
 ## 手元で動かす方法
 
@@ -58,10 +59,22 @@ src/
 └── notifications/     リマインド通知 … Android 化のときに実装
 ```
 
+## Web 公開（GitHub Pages）
+
+`main` ブランチに変更が取り込まれると、GitHub Actions（`.github/workflows/deploy.yml`）が自動でビルドして GitHub Pages に公開します。
+
+- 公開先: https://satoh653-creator.github.io/gomi-carender/
+- 初回だけ、リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にしてください。
+- 無料プランでは、GitHub Pages はリポジトリが **Public（公開）** のときだけ使えます。
+
+### スマホのホーム画面に追加する（Android / Chrome）
+
+公開先の URL を Chrome で開き、右上の「︙」メニュー →「ホーム画面に追加」（または「アプリをインストール」）を選ぶと、アプリのように起動できます。
+
 ## 今後の予定
 
 1. ✅ 雛形の作成
 2. ✅ 設定画面で曜日ごとのごみの種類を入力し、IndexedDB に保存
-3. GitHub Pages で公開してスマホから使えるようにする
+3. ✅ GitHub Pages で公開してスマホから使えるようにする
 4. Capacitor で Android アプリ化し、リマインド通知を追加
 5. 自治体のオープンデータ（CSV）の取り込み
