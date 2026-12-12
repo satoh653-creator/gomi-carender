@@ -1,0 +1,149 @@
+:root {
+  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color: #222;
+  background: #f5f5f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.app-header {
+  padding: 12px 16px;
+  background: #2e7d32;
+  color: #fff;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+main {
+  flex: 1;
+  padding: 16px;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+.today {
+  margin-bottom: 24px;
+}
+
+.today-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.today-none {
+  color: #777;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-header button {
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.calendar table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar th,
+.calendar td {
+  border: 1px solid #ddd;
+  vertical-align: top;
+  padding: 2px;
+  font-size: 0.7rem;
+}
+
+.calendar td {
+  height: 64px;
+}
+
+.calendar th:first-child,
+.calendar td:first-child .day-number {
+  color: #d32f2f;
+}
+
+.calendar th:last-child,
+.calendar td:last-child .day-number {
+  color: #1976d2;
+}
+
+.calendar td.is-today {
+  background: #fff8e1;
+}
+
+.day-number {
+  font-weight: bold;
+}
+
+.day-garbage {
+  margin-top: 2px;
+  border-radius: 4px;
+  color: #fff;
+  padding: 1px 2px;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.app-nav {
+  display: flex;
+  border-top: 1px solid #ddd;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+}
+
+.app-nav button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.app-nav button.active {
+  color: #2e7d32;
+  font-weight: bold;
+}
