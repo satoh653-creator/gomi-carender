@@ -1,11 +1,21 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import type { GarbageType, ReminderSettings, WeeklySchedule } from '../types/garbage'
+import type {
+  GarbageStatus,
+  GarbageType,
+  ReminderSettings,
+  Theme,
+  WeeklySchedule,
+} from '../types/garbage'
 
 /** 端末内に保存するアプリのデータ一式 */
 export interface AppData {
   garbageTypes: GarbageType[]
   schedule: WeeklySchedule
   reminder: ReminderSettings
+  /** ごみの溜まり具合 */
+  status: GarbageStatus
+  /** 画面のテーマ（ライト / ブラック） */
+  theme: Theme
 }
 
 type SettingKey = keyof AppData
@@ -35,15 +45,20 @@ function getDB() {
 /** 保存済みのデータを読み込む。まだ保存されていない項目は fallback の値を使う */
 export async function loadAppData(fallback: AppData): Promise<AppData> {
   const db = await getDB()
-  const [garbageTypes, schedule, reminder] = await Promise.all([
+  const [garbageTypes, schedule, reminder, status, theme] = await Promise.all([
     db.get('settings', 'garbageTypes'),
     db.get('settings', 'schedule'),
     db.get('settings', 'reminder'),
+    db.get('settings', 'status'),
+    db.get('settings', 'theme'),
   ])
   return {
     garbageTypes: (garbageTypes as GarbageType[] | undefined) ?? fallback.garbageTypes,
     schedule: (schedule as WeeklySchedule | undefined) ?? fallback.schedule,
-    reminder: (reminder as ReminderSettings | undefined) ?? fallback.reminder,
+    // 以前のバージョンで保存した設定には新しい項目 (mode など) が無いので、初期値で補う
+    reminder: { ...fallback.reminder, ...(reminder as Partial<ReminderSettings> | undefined) },
+    status: (status as GarbageStatus | undefined) ?? fallback.status,
+    theme: (theme as Theme | undefined) ?? fallback.theme,
   }
 }
 

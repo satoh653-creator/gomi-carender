@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useState } from 'react'
-import { defaultGarbageTypes, defaultReminder, defaultSchedule } from '../data/defaultData'
+import {
+  defaultGarbageTypes,
+  defaultReminder,
+  defaultSchedule,
+  defaultStatus,
+  defaultTheme,
+} from '../data/defaultData'
 import { loadAppData, saveSetting, type AppData } from './db'
 
 const fallback: AppData = {
   garbageTypes: defaultGarbageTypes,
   schedule: defaultSchedule,
   reminder: defaultReminder,
+  status: defaultStatus,
+  theme: defaultTheme,
 }
 
 /**

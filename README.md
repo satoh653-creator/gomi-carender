@@ -46,13 +46,18 @@ src/
 ├── index.css          見た目（スタイル）
 ├── pages/             画面単位のコンポーネント
 │   ├── HomePage.tsx       ホーム画面（今日のごみ + カレンダー）
-│   └── SettingsPage.tsx   設定画面（ごみの種類・曜日・通知時刻）
+│   ├── StatusPage.tsx     ごみの状態画面（溜まり具合を3段階で入力）
+│   └── SettingsPage.tsx   設定画面（ごみの種類・曜日・通知・ブラックモード）
 ├── components/        画面の部品
 │   ├── TodayGarbage.tsx   今日出せるごみの表示
 │   └── MonthCalendar.tsx  月カレンダー
 ├── types/garbage.ts   データの型（ごみの種類・曜日スケジュール・通知設定）
-├── data/defaultData.ts 初期データ（初回起動時のサンプル）
-├── utils/date.ts      日付まわりの計算
+├── data/
+│   ├── defaultData.ts     初期データ（初回起動時のサンプル）
+│   └── fillLevels.ts      溜まり具合の表示名（「いっぱい」など。ここを直すと全画面に反映）
+├── utils/
+│   ├── date.ts            日付まわりの計算
+│   └── reminder.ts        その日に通知するごみの判定（毎回 / 溜まっているときだけ）
 ├── storage/           端末内保存（IndexedDB）
 │   ├── db.ts              保存・読み込み処理
 │   └── useAppData.ts      画面からデータを使うためのフック

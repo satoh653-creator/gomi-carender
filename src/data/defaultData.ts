@@ -1,4 +1,4 @@
-import type { GarbageType, ReminderSettings, WeeklySchedule } from '../types/garbage'
+import type { GarbageStatus, GarbageType, ReminderSettings, Theme, WeeklySchedule } from '../types/garbage'
 
 /**
  * 初期データ（サンプル）。
@@ -25,4 +25,11 @@ export const defaultSchedule: WeeklySchedule = {
 export const defaultReminder: ReminderSettings = {
   enabled: false,
   time: '07:00',
+  mode: 'daily',
+  threshold: 'full',
 }
+
+/** 溜まり具合の初期値（未入力の種類は「余裕」として扱います） */
+export const defaultStatus: GarbageStatus = {}
+
+export const defaultTheme: Theme = 'light'
