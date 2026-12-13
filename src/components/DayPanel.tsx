@@ -1,6 +1,6 @@
 import { fillIcon, fillLabel } from '../data/fillLevels'
 import type { GarbageStatus, GarbageType } from '../types/garbage'
-import { WEEKDAY_LABELS } from '../utils/date'
+import { WEEKDAY_LABELS, formatMonthDay } from '../utils/date'
 import { getFillLevel } from '../utils/reminder'
 
 interface Props {
@@ -24,10 +24,8 @@ export function DayPanel({ label, date, garbage, status, deadlineText, active, o
       <div className="day-panel-head">
         <span className="day-panel-label">{label}</span>
         <div className="day-panel-date">
-          <span className="day-panel-num">{date.getDate()}</span>
-          <span className="day-panel-md">
-            {date.getMonth() + 1}月・{WEEKDAY_LABELS[date.getDay()]}曜日
-          </span>
+          <span className="day-panel-num">{formatMonthDay(date)}</span>
+          <span className="day-panel-md">{WEEKDAY_LABELS[date.getDay()]}曜日</span>
         </div>
       </div>
 

@@ -79,3 +79,10 @@ export function isAfterTime(now: Date, time: string): boolean {
   const [h, m] = time.split(':').map(Number)
   return now.getHours() * 60 + now.getMinutes() >= h * 60 + m
 }
+
+/** Date → "MM/DD"（例: 12/14、01/05） */
+export function formatMonthDay(date: Date): string {
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${m}/${d}`
+}
