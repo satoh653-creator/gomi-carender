@@ -1,0 +1,71 @@
+# Android アプリ（APK）を自動で作ります。
+# - プルリクエストや手動実行のとき: Actions の実行結果ページの「Artifacts」から APK をダウンロードできます
+# - main に取り込まれたとき: さらに Releases の「Android アプリ（最新版）」に APK を置きます（スマホから直接ダウンロード可）
+name: Android アプリをビルド
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # Actions 画面から手動でも実行できるようにする
+
+permissions:
+  contents: write # Releases に APK を置くため
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - run: npm ci
+
+      # Web アプリをビルドして、Android プロジェクトにコピーする
+      - run: npm run build
+      - run: npx cap sync android
+
+      # APK を作る（デバッグ版。そのままスマホやエミュレーターにインストールできます）
+      - name: APK をビルド
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: ファイル名を分かりやすくする
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk gomi-calendar.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gomi-calendar-apk
+          path: gomi-calendar.apk
+
+      - name: Releases に最新版の APK を置く（main のときだけ）
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=android-latest
+          NOTES="main の最新のコードから自動で作った Android アプリです（$(date -u +%Y-%m-%d) / ${GITHUB_SHA::7}）。gomi-calendar.apk をダウンロードしてインストールしてください。"
+          # タグを最新のコミットに付け直す
+          git tag -f "$TAG"
+          git push -f origin "refs/tags/$TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" --title "Android アプリ（最新版）" --notes "$NOTES" --latest
+          fi
+          gh release upload "$TAG" gomi-calendar.apk --clobber

@@ -13,6 +13,8 @@ import type { AppData } from '../storage/db'
 import type { GarbageType, Weekday, WeekRules, WeeklySchedule } from '../types/garbage'
 import { WEEKDAY_LABELS, weekRuleKey } from '../utils/date'
 import { buildReminderText, formatTime, getGarbageToNotify } from '../utils/reminder'
+import { NotificationPanel } from '../notifications/NotificationPanel'
+import { isNativeApp, requestNotificationPermission, rescheduleReminders } from '../notifications/scheduler'
 
 interface Props {
   data: AppData
@@ -258,7 +260,16 @@ export function SettingsPage({ data, update }: Props) {
           <input
             type="checkbox"
             checked={reminder.enabled}
-            onChange={(e) => update('reminder', { ...reminder, enabled: e.target.checked })}
+            onChange={(e) => {
+              const next = { ...reminder, enabled: e.target.checked }
+              update('reminder', next)
+              // Android アプリでは、オンにしたときに通知の許可を求め、許可されたらすぐ予約する
+              if (next.enabled && isNativeApp()) {
+                void requestNotificationPermission().then((ok) => {
+                  if (ok) void rescheduleReminders({ ...data, reminder: next })
+                })
+              }
+            }}
           />
           通知をオンにする
         </label>
@@ -319,7 +330,7 @@ export function SettingsPage({ data, update }: Props) {
             今日の通知：{buildReminderText(getGarbageToNotify(today, data), reminder.deadline) ?? '今日は通知しません'}
           </p>
         )}
-        <p className="hint">※ 設定は保存されます。実際の通知は Android アプリ化のステップで動くようにします。</p>
+        <NotificationPanel data={data} />
       </section>
 
       <section>

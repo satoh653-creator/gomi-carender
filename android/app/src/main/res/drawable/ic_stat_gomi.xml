@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ごみ箱のアイコン（public/icons/icon.svg と同じ形） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+    <group android:pivotX="256" android:pivotY="256" android:scaleX="1.15" android:scaleY="1.15" android:translateY="-13.8">
+        <path android:fillColor="#FFFFFF" android:pathData="M148,150 H364 A12,12 0 0 1 376,162 V174 A12,12 0 0 1 364,186 H148 A12,12 0 0 1 136,174 V162 A12,12 0 0 1 148,150 Z" />
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M230,102 H282 A24,24 0 0 1 306,126 V140 A24,24 0 0 1 282,164 H230 A24,24 0 0 1 206,140 V126 A24,24 0 0 1 230,102 Z M230,122 H282 A4,4 0 0 1 286,126 V140 A4,4 0 0 1 282,144 H230 A4,4 0 0 1 226,140 V126 A4,4 0 0 1 230,122 Z" />
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M160,200 H352 L332,408 Q330,424 314,424 H198 Q182,424 180,408 Z M221,236 H221 A9,9 0 0 1 230,245 V379 A9,9 0 0 1 221,388 H221 A9,9 0 0 1 212,379 V245 A9,9 0 0 1 221,236 Z M256,236 H256 A9,9 0 0 1 265,245 V379 A9,9 0 0 1 256,388 H256 A9,9 0 0 1 247,379 V245 A9,9 0 0 1 256,236 Z M291,236 H291 A9,9 0 0 1 300,245 V379 A9,9 0 0 1 291,388 H291 A9,9 0 0 1 282,379 V245 A9,9 0 0 1 291,236 Z" />
+    </group>
+</vector>
