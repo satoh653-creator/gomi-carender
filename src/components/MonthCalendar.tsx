@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import type { CalendarEvent, GarbageType, WeeklySchedule } from '../types/garbage'
+import type { CalendarEvent, GarbageType, WeekRules, WeeklySchedule } from '../types/garbage'
 import { WEEKDAY_LABELS, getGarbageForDate, getMonthMatrix, isSameDay, toDateKey } from '../utils/date'
 
 interface Props {
   today: Date
   schedule: WeeklySchedule
+  weekRules: WeekRules
   types: GarbageType[]
   events: CalendarEvent[]
   selected: Date
@@ -12,7 +13,7 @@ interface Props {
 }
 
 /** 月カレンダー（各日に出せるごみと予定を表示。日付をタップで選択） */
-export function MonthCalendar({ today, schedule, types, events, selected, onSelect }: Props) {
+export function MonthCalendar({ today, schedule, weekRules, types, events, selected, onSelect }: Props) {
   const [year, setYear] = useState(today.getFullYear())
   const [month, setMonth] = useState(today.getMonth())
 
@@ -58,7 +59,7 @@ export function MonthCalendar({ today, schedule, types, events, selected, onSele
                 return (
                   <td key={j} className={classes} onClick={() => onSelect(date)}>
                     <div className="day-number">{date.getDate()}</div>
-                    {getGarbageForDate(date, schedule, types).map((g) => (
+                    {getGarbageForDate(date, schedule, types, weekRules).map((g) => (
                       <div key={g.id} className="day-garbage" style={{ backgroundColor: g.color }}>
                         {g.icon}
                         {g.name}

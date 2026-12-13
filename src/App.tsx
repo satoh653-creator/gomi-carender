@@ -36,7 +36,7 @@ function App() {
   if (!data) {
     content = <p className="hint">読み込み中…</p>
   } else if (page === 'home') {
-    content = <HomePage data={data} />
+    content = <HomePage data={data} update={update} />
   } else if (page === 'calendar') {
     content = <CalendarPage data={data} update={update} />
   } else if (page === 'status') {
