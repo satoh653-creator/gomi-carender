@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ごみ箱のアイコン（public/icons/icon.svg と同じ形） -->
+<!-- アプリアイコン（カレンダーの中にごみ箱）。public/icons/icon.svg と同じ絵 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="512" android:viewportHeight="512">
-    <group android:pivotX="256" android:pivotY="256" android:scaleX="0.62" android:scaleY="0.62" android:translateY="-7.4">
-        <path android:fillColor="#FFFFFF" android:pathData="M148,150 H364 A12,12 0 0 1 376,162 V174 A12,12 0 0 1 364,186 H148 A12,12 0 0 1 136,174 V162 A12,12 0 0 1 148,150 Z" />
-        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M230,102 H282 A24,24 0 0 1 306,126 V140 A24,24 0 0 1 282,164 H230 A24,24 0 0 1 206,140 V126 A24,24 0 0 1 230,102 Z M230,122 H282 A4,4 0 0 1 286,126 V140 A4,4 0 0 1 282,144 H230 A4,4 0 0 1 226,140 V126 A4,4 0 0 1 230,122 Z" />
-        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M160,200 H352 L332,408 Q330,424 314,424 H198 Q182,424 180,408 Z M221,236 H221 A9,9 0 0 1 230,245 V379 A9,9 0 0 1 221,388 H221 A9,9 0 0 1 212,379 V245 A9,9 0 0 1 221,236 Z M256,236 H256 A9,9 0 0 1 265,245 V379 A9,9 0 0 1 256,388 H256 A9,9 0 0 1 247,379 V245 A9,9 0 0 1 256,236 Z M291,236 H291 A9,9 0 0 1 300,245 V379 A9,9 0 0 1 291,388 H291 A9,9 0 0 1 282,379 V245 A9,9 0 0 1 291,236 Z" />
+    <group android:translateX="38.4" android:translateY="41.8" android:scaleX="0.85" android:scaleY="0.85">
+        <path android:pathData="M162,150 H350 A26,26 0 0 1 376,176 V354 A26,26 0 0 1 350,380 H162 A26,26 0 0 1 136,354 V176 A26,26 0 0 1 162,150 Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M136,176 A26,26 0 0 1 162,150 H350 A26,26 0 0 1 376,176 V210 H136 Z" android:fillColor="#23805C" />
+        <path android:pathData="M196,124 H196 A11,11 0 0 1 207,135 V161 A11,11 0 0 1 196,172 H196 A11,11 0 0 1 185,161 V135 A11,11 0 0 1 196,124 Z" android:fillColor="#FFFFFF" android:strokeColor="#3EB489" android:strokeWidth="8" />
+        <path android:pathData="M316,124 H316 A11,11 0 0 1 327,135 V161 A11,11 0 0 1 316,172 H316 A11,11 0 0 1 305,161 V135 A11,11 0 0 1 316,124 Z" android:fillColor="#FFFFFF" android:strokeColor="#3EB489" android:strokeWidth="8" />
+        <path android:pathData="M200.107,250 H311.893 A4.10667,4.10667 0 0 1 316,254.107 V258.213 A4.10667,4.10667 0 0 1 311.893,262.32 H200.107 A4.10667,4.10667 0 0 1 196,258.213 V254.107 A4.10667,4.10667 0 0 1 200.107,250 Z" android:fillColor="#3EB489" />
+        <path android:pathData="M244.16,238.408 H267.84 A4.48,4.48 0 0 1 272.32,242.888 V247.368 A4.48,4.48 0 0 1 267.84,251.848 H244.16 A4.48,4.48 0 0 1 239.68,247.368 V242.888 A4.48,4.48 0 0 1 244.16,238.408 Z" android:strokeColor="#3EB489" android:strokeWidth="6.16" />
+        <path android:pathData="M208,266.8 H304 L296.32,352 Q295.32,362 284.32,362 H227.68 Q216.68,362 215.68,352 Z" android:fillColor="#3EB489" />
+        <path android:pathData="M238.72,282.984 H238.72 A3.6,3.6 0 0 1 242.32,286.584 V338.408 A3.6,3.6 0 0 1 238.72,342.008 H238.72 A3.6,3.6 0 0 1 235.12,338.408 V286.584 A3.6,3.6 0 0 1 238.72,282.984 Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M256,282.984 H256 A3.6,3.6 0 0 1 259.6,286.584 V338.408 A3.6,3.6 0 0 1 256,342.008 H256 A3.6,3.6 0 0 1 252.4,338.408 V286.584 A3.6,3.6 0 0 1 256,282.984 Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M273.28,282.984 H273.28 A3.6,3.6 0 0 1 276.88,286.584 V338.408 A3.6,3.6 0 0 1 273.28,342.008 H273.28 A3.6,3.6 0 0 1 269.68,338.408 V286.584 A3.6,3.6 0 0 1 273.28,282.984 Z" android:fillColor="#FFFFFF" />
     </group>
 </vector>
