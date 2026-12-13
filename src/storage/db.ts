@@ -6,6 +6,7 @@ import type {
   GarbageType,
   ReminderSettings,
   Theme,
+  WeekRules,
   WeeklySchedule,
 } from '../types/garbage'
 
@@ -13,6 +14,8 @@ import type {
 export interface AppData {
   garbageTypes: GarbageType[]
   schedule: WeeklySchedule
+  /** 第何週に出すかの指定（指定なしは毎週） */
+  weekRules: WeekRules
   reminder: ReminderSettings
   /** ごみの溜まり具合 */
   status: GarbageStatus
@@ -53,7 +56,7 @@ function getDB() {
 /** 保存済みのデータを読み込む。まだ保存されていない項目は fallback の値を使う */
 export async function loadAppData(fallback: AppData): Promise<AppData> {
   const db = await getDB()
-  const [garbageTypes, schedule, reminder, status, theme, events, headerColor, headerTextColor] =
+  const [garbageTypes, schedule, reminder, status, theme, events, headerColor, headerTextColor, weekRules] =
     await Promise.all([
     db.get('settings', 'garbageTypes'),
     db.get('settings', 'schedule'),
@@ -63,6 +66,7 @@ export async function loadAppData(fallback: AppData): Promise<AppData> {
     db.get('settings', 'events'),
     db.get('settings', 'headerColor'),
     db.get('settings', 'headerTextColor'),
+    db.get('settings', 'weekRules'),
   ])
   // アイコンが無い古いデータは、名前からアイコンを推測して補う
   const types = (garbageTypes as Partial<GarbageType>[] | undefined)?.map(
@@ -71,6 +75,7 @@ export async function loadAppData(fallback: AppData): Promise<AppData> {
   return {
     garbageTypes: types ?? fallback.garbageTypes,
     schedule: (schedule as WeeklySchedule | undefined) ?? fallback.schedule,
+    weekRules: (weekRules as WeekRules | undefined) ?? fallback.weekRules,
     // 以前のバージョンで保存した設定には新しい項目 (mode など) が無いので、初期値で補う
     reminder: { ...fallback.reminder, ...(reminder as Partial<ReminderSettings> | undefined) },
     status: (status as GarbageStatus | undefined) ?? fallback.status,

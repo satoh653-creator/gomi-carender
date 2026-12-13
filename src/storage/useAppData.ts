@@ -3,6 +3,7 @@ import {
   defaultGarbageTypes,
   defaultReminder,
   defaultSchedule,
+  defaultWeekRules,
   defaultStatus,
   defaultTheme,
   defaultEvents,
@@ -14,6 +15,7 @@ import { loadAppData, saveSetting, type AppData } from './db'
 const fallback: AppData = {
   garbageTypes: defaultGarbageTypes,
   schedule: defaultSchedule,
+  weekRules: defaultWeekRules,
   reminder: defaultReminder,
   status: defaultStatus,
   theme: defaultTheme,

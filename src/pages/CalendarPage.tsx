@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useToday } from '../utils/useToday'
 import { MonthCalendar } from '../components/MonthCalendar'
 import type { AppData } from '../storage/db'
 import { formatDateLabel, getGarbageForDate, toDateKey } from '../utils/date'
@@ -10,14 +11,14 @@ interface Props {
 
 /** カレンダー画面：月カレンダーと、選んだ日の予定の追加・削除 */
 export function CalendarPage({ data, update }: Props) {
-  const { garbageTypes, schedule, events } = data
-  const [today] = useState(() => new Date())
+  const { garbageTypes, schedule, weekRules, events } = data
+  const today = useToday()
   const [selected, setSelected] = useState(today)
   const [title, setTitle] = useState('')
   const [time, setTime] = useState('')
 
   const key = toDateKey(selected)
-  const dayGarbage = getGarbageForDate(selected, schedule, garbageTypes)
+  const dayGarbage = getGarbageForDate(selected, schedule, garbageTypes, weekRules)
   const dayEvents = events
     .filter((e) => e.date === key)
     .sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'))
@@ -45,6 +46,7 @@ export function CalendarPage({ data, update }: Props) {
       <MonthCalendar
         today={today}
         schedule={schedule}
+        weekRules={weekRules}
         types={garbageTypes}
         events={events}
         selected={selected}

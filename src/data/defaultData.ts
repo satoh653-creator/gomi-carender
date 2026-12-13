@@ -4,6 +4,7 @@ import type {
   GarbageType,
   ReminderSettings,
   Theme,
+  WeekRules,
   WeeklySchedule,
 } from '../types/garbage'
 
@@ -28,6 +29,9 @@ export const defaultSchedule: WeeklySchedule = {
   5: ['paper'],
   6: [],
 }
+
+/** 第何週の指定の初期値（空 = すべて毎週） */
+export const defaultWeekRules: WeekRules = {}
 
 export const defaultReminder: ReminderSettings = {
   enabled: false,

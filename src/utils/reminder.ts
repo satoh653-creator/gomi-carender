@@ -13,10 +13,10 @@ export function getFillLevel(status: AppData['status'], typeId: string): FillLev
  * Android アプリ化のときに、この結果を使って実際の通知を出します。
  */
 export function getGarbageToNotify(date: Date, data: AppData): GarbageType[] {
-  const { reminder, schedule, garbageTypes, status } = data
+  const { reminder, schedule, garbageTypes, status, weekRules } = data
   if (!reminder.enabled) return []
 
-  const garbage = getGarbageForDate(date, schedule, garbageTypes)
+  const garbage = getGarbageForDate(date, schedule, garbageTypes, weekRules)
   if (reminder.mode === 'daily') return garbage
 
   const min = LEVEL_ORDER[reminder.threshold]

@@ -15,6 +15,13 @@ export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6
 /** 曜日ごとに出せるごみの種類 ID の一覧 */
 export type WeeklySchedule = Record<Weekday, string[]>
 
+/**
+ * 「第何週か」の指定。キーは "曜日:ごみの種類 ID"（例: "3:cans-bottles"）、
+ * 値はその月の第何週に出せるか（1〜5）。キーが無い・空なら「毎週」。
+ * 例: { "3:cans-bottles": [2, 4] } → 缶・びんは第2・第4水曜日
+ */
+export type WeekRules = Record<string, number[]>
+
 /** ごみの溜まり具合（3段階） */
 export type FillLevel = 'empty' | 'half' | 'full'
 

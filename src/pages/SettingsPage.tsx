@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useToday } from '../utils/useToday'
 import { fillLabel } from '../data/fillLevels'
 import { ColorChoice } from '../components/ColorChoice'
 import {
@@ -9,8 +10,8 @@ import {
 } from '../data/defaultData'
 import { DEFAULT_ICON, GARBAGE_ICONS } from '../data/garbageIcons'
 import type { AppData } from '../storage/db'
-import type { GarbageType, Weekday, WeeklySchedule } from '../types/garbage'
-import { WEEKDAY_LABELS } from '../utils/date'
+import type { GarbageType, Weekday, WeekRules, WeeklySchedule } from '../types/garbage'
+import { WEEKDAY_LABELS, weekRuleKey } from '../utils/date'
 import { buildReminderText, formatTime, getGarbageToNotify } from '../utils/reminder'
 
 interface Props {
@@ -19,12 +20,14 @@ interface Props {
 }
 
 const WEEKDAYS: Weekday[] = [0, 1, 2, 3, 4, 5, 6]
+/** 選べる「第◯週」 */
+const NTH_WEEKS = [1, 2, 3, 4, 5]
 const NEW_TYPE_COLORS = ['#e57373', '#64b5f6', '#ffb74d', '#81c784', '#a1887f', '#ba68c8', '#4db6ac', '#90a4ae']
 
 /** 設定画面：変更は自動で端末内に保存されます */
 export function SettingsPage({ data, update }: Props) {
-  const { garbageTypes, schedule, reminder } = data
-  const [today] = useState(() => new Date())
+  const { garbageTypes, schedule, weekRules, reminder } = data
+  const today = useToday()
   /** アイコン選択を開いている種類の ID */
   const [iconPickerFor, setIconPickerFor] = useState<string | null>(null)
 
@@ -51,6 +54,11 @@ export function SettingsPage({ data, update }: Props) {
     const next = { ...schedule }
     for (const d of WEEKDAYS) next[d] = next[d].filter((id) => id !== type.id)
     update('schedule', next)
+    // 第何週の指定からも消す
+    update(
+      'weekRules',
+      Object.fromEntries(Object.entries(weekRules).filter(([k]) => !k.endsWith(`:${type.id}`))),
+    )
     // 溜まり具合からも消す
     const { [type.id]: _removed, ...restStatus } = data.status
     update('status', restStatus)
@@ -62,6 +70,27 @@ export function SettingsPage({ data, update }: Props) {
     const nextIds = ids.includes(typeId) ? ids.filter((id) => id !== typeId) : [...ids, typeId]
     const next: WeeklySchedule = { ...schedule, [day]: nextIds }
     update('schedule', next)
+    // チェックを外したら、その曜日の「第何週」の指定も消す
+    const key = weekRuleKey(day, typeId)
+    if (!nextIds.includes(typeId) && key in weekRules) {
+      const { [key]: _removed, ...rest } = weekRules
+      update('weekRules', rest)
+    }
+  }
+
+  // --- 第何週か（空 = 毎週） ---
+  const setWeeks = (day: Weekday, typeId: string, weeks: number[]) => {
+    const key = weekRuleKey(day, typeId)
+    const next: WeekRules = { ...weekRules }
+    // 全部の週を選んだときも「毎週」と同じ扱いにする
+    if (weeks.length === 0 || weeks.length === NTH_WEEKS.length) delete next[key]
+    else next[key] = [...weeks].sort((a, b) => a - b)
+    update('weekRules', next)
+  }
+
+  const toggleWeek = (day: Weekday, typeId: string, nth: number) => {
+    const current = weekRules[weekRuleKey(day, typeId)] ?? []
+    setWeeks(day, typeId, current.includes(nth) ? current.filter((n) => n !== nth) : [...current, nth])
   }
 
   return (
@@ -129,28 +158,68 @@ export function SettingsPage({ data, update }: Props) {
 
       <section>
         <h2>曜日ごとの収集日</h2>
-        <p className="hint">出せるごみにチェックを入れてください。</p>
-        {WEEKDAYS.map((day) => (
-          <div key={day} className="weekday-row">
-            <div className={`weekday-label wd-${day}`}>{WEEKDAY_LABELS[day]}</div>
-            <div className="weekday-types">
-              {garbageTypes.length === 0 && <span className="hint">先にごみの種類を追加してください</span>}
-              {garbageTypes.map((t) => {
-                const checked = schedule[day].includes(t.id)
-                return (
-                  <label
-                    key={t.id}
-                    className={`chip ${checked ? 'checked' : ''}`}
-                    style={checked ? { backgroundColor: t.color, borderColor: t.color } : { borderColor: t.color }}
-                  >
-                    <input type="checkbox" checked={checked} onChange={() => toggleSchedule(day, t.id)} />
-                    {t.icon} {t.name || '名前なし'}
-                  </label>
-                )
-              })}
+        <p className="hint">
+          出せるごみにチェックを入れてください。「第2・第4水曜日」のように月の決まった週だけの場合は、
+          チェックした後に下に出る「第◯」を選んでください（何も選ばなければ毎週）。
+        </p>
+        {WEEKDAYS.map((day) => {
+          const checkedTypes = garbageTypes.filter((t) => schedule[day].includes(t.id))
+          return (
+            <div key={day} className="weekday-row">
+              <div className={`weekday-label wd-${day}`}>{WEEKDAY_LABELS[day]}</div>
+              <div className="weekday-body">
+                <div className="weekday-types">
+                  {garbageTypes.length === 0 && <span className="hint">先にごみの種類を追加してください</span>}
+                  {garbageTypes.map((t) => {
+                    const checked = schedule[day].includes(t.id)
+                    return (
+                      <label
+                        key={t.id}
+                        className={`chip ${checked ? 'checked' : ''}`}
+                        style={checked ? { backgroundColor: t.color, borderColor: t.color } : { borderColor: t.color }}
+                      >
+                        <input type="checkbox" checked={checked} onChange={() => toggleSchedule(day, t.id)} />
+                        {t.icon} {t.name || '名前なし'}
+                      </label>
+                    )
+                  })}
+                </div>
+                {checkedTypes.map((t) => {
+                  const weeks = weekRules[weekRuleKey(day, t.id)] ?? []
+                  const every = weeks.length === 0
+                  return (
+                    <div key={t.id} className="nth-row">
+                      <span className="nth-name">
+                        {t.icon} {t.name || '名前なし'}
+                      </span>
+                      <div className="nth-options" role="group" aria-label={`${t.name}を出す週（${WEEKDAY_LABELS[day]}曜日）`}>
+                        <button
+                          type="button"
+                          className={every ? 'selected' : ''}
+                          aria-pressed={every}
+                          onClick={() => setWeeks(day, t.id, [])}
+                        >
+                          毎週
+                        </button>
+                        {NTH_WEEKS.map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            className={weeks.includes(n) ? 'selected' : ''}
+                            aria-pressed={weeks.includes(n)}
+                            onClick={() => toggleWeek(day, t.id, n)}
+                          >
+                            第{n}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </section>
 
       <section>
