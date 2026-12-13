@@ -247,6 +247,9 @@ export function SettingsPage({ data, update }: Props) {
             ? `通知は「${formatTime(reminder.deadline)}までに 燃えるごみ を捨てましょう」のような文言になります。`
             : '設定すると、通知の文言が「○時までに～を捨てましょう」になります。'}
         </p>
+        <p className="hint">
+          ホーム画面では、この時刻を過ぎると「明日」の箱が目立つ表示に切り替わります（未設定のときは 12:00 で切り替わります）。
+        </p>
       </section>
 
       <section>

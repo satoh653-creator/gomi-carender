@@ -54,3 +54,28 @@ export function useToday(): Date {
 
   return today
 }
+
+/**
+ * 現在時刻を返すフック（1 分ごと、およびアプリを再表示したときに更新）。
+ * 「ごみ出し時刻を過ぎたか」の判定に使います。
+ */
+export function useNow(): Date {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const refresh = () => setNow(new Date())
+    const timer = setInterval(refresh, 60 * 1000)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', onVisible)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('focus', onVisible)
+    }
+  }, [])
+
+  return now
+}
