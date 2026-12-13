@@ -73,3 +73,9 @@ export function isSameDay(a: Date, b: Date): boolean {
     a.getDate() === b.getDate()
   )
 }
+
+/** now が、その日の "HH:mm" の時刻を過ぎているか */
+export function isAfterTime(now: Date, time: string): boolean {
+  const [h, m] = time.split(':').map(Number)
+  return now.getHours() * 60 + now.getMinutes() >= h * 60 + m
+}

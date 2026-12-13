@@ -34,7 +34,7 @@ export function WeekCalendar({ today, schedule, weekRules, types, events }: Prop
               <div className="week-items">
                 {garbage.length === 0 && dayEvents.length === 0 && <span className="week-empty">―</span>}
                 {garbage.map((g) => (
-                  <span key={g.id} className="week-garbage" style={{ backgroundColor: g.color }}>
+                  <span key={g.id} className="week-chip" style={{ '--dot': g.color } as React.CSSProperties}>
                     {g.icon} {g.name}
                   </span>
                 ))}
