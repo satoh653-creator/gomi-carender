@@ -1,6 +1,8 @@
 # ごみ収集カレンダー
 
-ごみの収集日を管理するアプリです。Android スマホでの利用を想定した Web アプリ（後で Android アプリ化）です。
+ごみの収集日を管理するアプリです。Web アプリとして作り、[Capacitor](https://capacitorjs.com/) で Android アプリにしています。
+
+**Android アプリの動かし方・通知の試し方は [docs/android.md](docs/android.md) を見てください。**
 
 ## 使っている技術（すべて無料）
 
@@ -8,11 +10,11 @@
 - [Vite](https://vite.dev/) … 開発用サーバーとビルドツール
 - [idb](https://github.com/jakearchibald/idb) … IndexedDB（ブラウザ内のデータベース）を使いやすくするライブラリ
 - [GitHub Pages](https://docs.github.com/ja/pages) … Web 公開（GitHub Actions で自動公開）
-- 今後追加予定: Capacitor（Android アプリ化・通知）
+- [Capacitor](https://capacitorjs.com/) … Web アプリを Android アプリにする仕組み（Local Notifications で通知）
 
 ## 手元で動かす方法
 
-1. [Node.js](https://nodejs.org/ja) の LTS 版をインストールします（22 以上）。
+1. [Node.js](https://nodejs.org/ja) の LTS 版をインストールします（24 以上）。
 2. このリポジトリを手元にダウンロード（clone）します。
    ```sh
    git clone https://github.com/satoh653-creator/gomi-carender.git
@@ -36,6 +38,7 @@
 | `npm run build` | 公開用のファイルを `dist/` に作成 |
 | `npm run preview` | ビルドしたものを手元で確認 |
 | `npm run lint` | コードのチェック |
+| `npm run android` | ビルドして Android プロジェクト（`android/`）にコピー。この後 Android Studio で実行 |
 
 ## フォルダ構成
 
@@ -65,8 +68,18 @@ src/
 ├── storage/           端末内保存（IndexedDB）
 │   ├── db.ts              保存・読み込み処理
 │   └── useAppData.ts      画面からデータを使うためのフック
-└── notifications/     リマインド通知 … Android 化のときに実装
+└── notifications/     リマインド通知（Android アプリのみ）
+    ├── scheduler.ts            通知の予約・許可・テスト通知
+    ├── useReminderScheduler.ts 設定が変わったら自動で予約し直すフック
+    └── NotificationPanel.tsx   設定画面の「通知の許可・テスト・予約状況」欄
+android/               Android アプリのプロジェクト（Android Studio で開く）
+capacitor.config.ts    Capacitor の設定（アプリ名・ID など）
+docs/android.md        Android アプリの動かし方・通知の試し方
 ```
+
+## Android アプリ（APK）の自動作成
+
+GitHub Actions（`.github/workflows/android.yml`）が APK を自動で作ります。プルリクエストでは実行結果の **Artifacts** から、main に取り込んだ後は **Releases →「Android アプリ（最新版）」** からダウンロードできます。詳しくは [docs/android.md](docs/android.md)。
 
 ## Web 公開（GitHub Pages）
 
@@ -85,5 +98,5 @@ src/
 1. ✅ 雛形の作成
 2. ✅ 設定画面で曜日ごとのごみの種類を入力し、IndexedDB に保存
 3. ✅ GitHub Pages で公開してスマホから使えるようにする
-4. Capacitor で Android アプリ化し、リマインド通知を追加
+4. ✅ Capacitor で Android アプリ化し、リマインド通知を追加（APK は GitHub Actions で自動作成）
 5. 自治体のオープンデータ（CSV）の取り込み

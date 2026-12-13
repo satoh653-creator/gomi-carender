@@ -6,6 +6,7 @@ import { StatusPage } from './pages/StatusPage'
 import { defaultHeaderColor, defaultHeaderTextColor } from './data/defaultData'
 import { useAppData } from './storage/useAppData'
 import { useToday } from './utils/useToday'
+import { useReminderScheduler } from './notifications/useReminderScheduler'
 
 type Page = 'home' | 'calendar' | 'status' | 'settings'
 
@@ -20,6 +21,8 @@ function App() {
   const [page, setPage] = useState<Page>('home')
   const { data, update } = useAppData()
   const today = useToday()
+  // Android アプリでは、設定に合わせて通知を自動で予約する
+  useReminderScheduler(data)
   const theme = data?.theme ?? 'light'
   const headerColor = data?.headerColor ?? defaultHeaderColor
   const headerTextColor = data?.headerTextColor ?? defaultHeaderTextColor

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ごみ収集カレンダー</string>
+    <string name="title_activity_main">ごみ収集カレンダー</string>
+    <string name="package_name">io.github.satoh653creator.gomicalendar</string>
+    <string name="custom_url_scheme">io.github.satoh653creator.gomicalendar</string>
+</resources>
