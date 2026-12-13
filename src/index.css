@@ -63,6 +63,10 @@ body {
 
 /* タイトル帯：情報量は少ないので細めに */
 .app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 6px 16px;
   background: var(--header-bg);
   color: var(--header-text);
@@ -73,6 +77,14 @@ body {
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   line-height: 1.4;
+}
+
+/* タイトル帯の右端：今日の年月 */
+.app-header-month {
+  font-size: 0.8rem;
+  font-weight: bold;
+  opacity: 0.9;
+  white-space: nowrap;
 }
 
 main {
@@ -784,7 +796,7 @@ h3 {
 }
 
 .day-panel-num {
-  font-size: 2.6rem;
+  font-size: 2rem;
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.02em;

@@ -5,6 +5,7 @@ import { SettingsPage } from './pages/SettingsPage'
 import { StatusPage } from './pages/StatusPage'
 import { defaultHeaderColor, defaultHeaderTextColor } from './data/defaultData'
 import { useAppData } from './storage/useAppData'
+import { useToday } from './utils/useToday'
 
 type Page = 'home' | 'calendar' | 'status' | 'settings'
 
@@ -18,6 +19,7 @@ const TABS: { page: Page; label: string; icon: string }[] = [
 function App() {
   const [page, setPage] = useState<Page>('home')
   const { data, update } = useAppData()
+  const today = useToday()
   const theme = data?.theme ?? 'light'
   const headerColor = data?.headerColor ?? defaultHeaderColor
   const headerTextColor = data?.headerTextColor ?? defaultHeaderTextColor
@@ -49,6 +51,9 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>ごみ収集カレンダー</h1>
+        <span className="app-header-month">
+          {today.getFullYear()}年{today.getMonth() + 1}月
+        </span>
       </header>
       <main>{content}</main>
       <nav className="app-nav">
