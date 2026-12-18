@@ -4,7 +4,7 @@ import { LocalNotifications, type LocalNotificationSchema } from '@capacitor/loc
 import { fillIcon, fillLabel } from '../data/fillLevels'
 import type { AppData } from '../storage/db'
 import { addDays } from '../utils/date'
-import { buildReminderText, getFillLevel, getGarbageToNotify } from '../utils/reminder'
+import { buildReminderText, getFillLevel, getGarbageToNotify, getReminderTarget } from '../utils/reminder'
 
 /**
  * リマインド通知（端末の中で時刻を予約する「ローカル通知」）。
@@ -57,10 +57,11 @@ function ensureChannel(): Promise<void> {
   return channelReady
 }
 
-/** 通知 1 件分の中身（タイトル・本文）。予約されない日は null */
+/** date の通知時刻に出す通知 1 件分の中身（タイトル・本文）。予約されない日は null */
 export function buildNotificationContent(date: Date, data: AppData): { title: string; body: string } | null {
   const garbage = getGarbageToNotify(date, data)
-  const text = buildReminderText(garbage, data.reminder.deadline)
+  const { isTomorrow } = getReminderTarget(date, data.reminder)
+  const text = buildReminderText(garbage, data.reminder.deadline, isTomorrow)
   if (!text) return null
   const icons = garbage.map((g) => g.icon).join('')
   let body = text
@@ -72,7 +73,7 @@ export function buildNotificationContent(date: Date, data: AppData): { title: st
     })
     body += `\n${levels.join('、')}`
   }
-  return { title: `${icons} 今日はごみの日です`, body }
+  return { title: `${icons} ${isTomorrow ? '明日' : '今日'}はごみの日です`, body }
 }
 
 /** 「アラームとリマインダー」（正確な時刻での通知）が許可されているか */
