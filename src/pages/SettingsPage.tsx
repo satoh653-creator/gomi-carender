@@ -12,7 +12,7 @@ import { DEFAULT_ICON, GARBAGE_ICONS } from '../data/garbageIcons'
 import type { AppData } from '../storage/db'
 import type { GarbageType, Weekday, WeekRules, WeeklySchedule } from '../types/garbage'
 import { WEEKDAY_LABELS, weekRuleKey } from '../utils/date'
-import { buildReminderText, formatTime, getGarbageToNotify } from '../utils/reminder'
+import { buildReminderText, formatTime, getGarbageToNotify, getReminderTarget } from '../utils/reminder'
 import { NotificationPanel } from '../notifications/NotificationPanel'
 import { isNativeApp, requestNotificationPermission, rescheduleReminders } from '../notifications/scheduler'
 
@@ -327,7 +327,12 @@ export function SettingsPage({ data, update }: Props) {
         </fieldset>
         {reminder.enabled && (
           <p className="reminder-preview">
-            今日の通知：{buildReminderText(getGarbageToNotify(today, data), reminder.deadline) ?? '今日は通知しません'}
+            今日 {formatTime(reminder.time)} の通知：
+            {buildReminderText(
+              getGarbageToNotify(today, data),
+              reminder.deadline,
+              getReminderTarget(today, reminder).isTomorrow,
+            ) ?? '通知しません'}
           </p>
         )}
         <NotificationPanel data={data} />
